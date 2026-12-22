@@ -48,6 +48,20 @@ My personal dotfiles configuration for macOS.
 The script is idempotent — re-running it is safe and will only fill in what's
 missing.
 
+## Using only the shared parts
+
+On a Mac whose shell and git config are managed for you, don't run `setup.sh`: it
+replaces `~/.zshrc` and `~/.gitconfig`. Clone to `~/dotfiles`, then load only the
+shared files:
+
+```bash
+echo '[ -f "$HOME/dotfiles/zsh/shared.zsh" ] && source "$HOME/dotfiles/zsh/shared.zsh"' >> ~/.zshrc
+git config --global --add include.path '~/dotfiles/git/shared.gitconfig'
+```
+
+- `zsh/shared.zsh` has aliases, `gbr`, and the zoxide loader.
+- `git/shared.gitconfig` has general git settings, without identity, signing, or credentials.
+
 ## What's in the Brewfile
 
 CLI tools the zsh config relies on (`zoxide`, `fnm`, `jq`, `gh`, `git-lfs`,

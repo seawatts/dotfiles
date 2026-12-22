@@ -1,0 +1,16 @@
+# Git settings that are safe on any Mac. Identity, signing, and credentials stay
+# in git/gitconfig. To load only these:
+#   git config --global --add include.path '~/dotfiles/git/shared.gitconfig'
+[core]
+	excludesfile = ~/dotfiles/git/gitignore_global
+	editor = vim
+[pull]
+	ff = only
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[diff]
+	tool = default-difftool
+[difftool "default-difftool"]
+	cmd = cursor --wait --diff $LOCAL $REMOTE

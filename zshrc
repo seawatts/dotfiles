@@ -63,19 +63,7 @@ path=(
 # =============================================================================
 # Lazy-loader function names can collide with aliases set by OMZ plugins
 # or earlier sources of this file. Unalias defensively before (re)defining.
-unalias z rbenv nvm bun go mise pyenv 2>/dev/null
-
-# Zoxide - Lazy loaded
-z() {
-  unfunction "$0"
-  if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init zsh)"
-    $0 "$@"
-  else
-    echo "zoxide not installed" >&2
-    return 1
-  fi
-}
+unalias rbenv nvm bun go mise pyenv 2>/dev/null
 
 # Ruby - lazy load rbenv
 rbenv() {
@@ -100,40 +88,11 @@ nvm() {
 # =============================================================================
 # Aliases
 # =============================================================================
+# Aliases that are safe on any Mac live in zsh/shared.zsh
+[ -f "$HOME/dotfiles/zsh/shared.zsh" ] && source "$HOME/dotfiles/zsh/shared.zsh"
+
 # Zsh
-alias r='source ~/.zshrc'
 alias zz='cursor ~/dotfiles/zshrc'
-
-# Git
-alias gs='git status'
-alias gcd='git checkout develop'
-alias gcm='git checkout main'
-alias gmd="git merge develop"
-
-# Faster git switching
-alias gsw='git switch'
-alias gswc='git switch -c'
-alias gco='git checkout'
-alias gcb='git checkout -b'
-
-# Smart branch switching - prioritizes recent branches
-git-branch-recent() {
-  if [ -z "$1" ]; then
-    echo "Recent branches:"
-    git for-each-ref --sort=-committerdate refs/heads/ --format='%(refname:short) %(committerdate:relative)'
-  else
-    git switch "$1" 2>/dev/null || git checkout "$1"
-  fi
-}
-alias gbr='git-branch-recent'
-
-# Common
-alias json="pbpaste | jq '.'"
-
-# Bun
-alias bt='bun typecheck'
-alias bd='bun dev'
-alias bi='bun install'
 
 # Infisical
 alias i='infisical'
@@ -145,8 +104,6 @@ alias isp='infisical secrets --env prod --recursive'
 alias ist='infisical secrets --env test --recursive'
 alias iu='infisical user switch'
 
-# Zoxide - aliases for lazy-loaded zoxide
-alias j='z'
 
 
 
